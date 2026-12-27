@@ -1,6 +1,6 @@
 ![On the Pond — ducks beneath Mount Hood at sunset](pond.gif)
 
-**Day 001** · Spring · 27 residents · 8 varieties · 1 generations
+**Day 001** · Spring · 27 residents · 8 varieties · 1 generation
 
 Follow **ducks** on GitHub to introduce a lineage on the next census. One egg per account, ever.
 

@@ -1,4 +1,4 @@
-![On the Pond — a flock below Mount Hood](examples/pond/pond.gif)
+![On the Pond — a flock below Mount Hood](lake/pond.gif)
 
 # On the Pond
 
@@ -6,9 +6,9 @@
 
 One mallard. Five genes. Two parents per merge. A visitor can change every day that follows.
 
-[Explore day 65](examples/pond/README.md) · [Read the ledger](examples/pond/history.jsonl)
+[Live field guide](lake/README.md) · [Live ledger](lake/history.jsonl) · [Day 65 demo](examples/pond/README.md)
 
-The scene above is a synthetic field study. Its newest egg, **#080 Reedrunner**, inherited a crest from #010 Common Mallard. Its plumage traces back to #045. Its wing pattern is a new mutation. You can check the family history yourself.
+The scene above updates daily. The separate day 65 demo is a synthetic field study. Its newest egg, **#080 Reedrunner**, inherited a crest from #010 Common Mallard. Its plumage traces back to #045. Its wing pattern is a new mutation. You can check the family history yourself.
 
 ## Watch it locally
 

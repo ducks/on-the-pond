@@ -13,10 +13,15 @@ pub fn guide(w: &World, source: &str, offline: bool) -> String {
     let generation = w.ducks.iter().map(|d| d.generation).max().unwrap();
     writeln!(
         s,
-        "**Day {day:03}** · {} · {} residents · {} varieties · {generation} generations\n",
+        "**Day {day:03}** · {} · {} · {} · {}\n",
         w.season(),
-        w.living.len(),
-        species.len()
+        count(w.living.len(), "resident"),
+        if species.len() == 1 {
+            "1 variety".to_string()
+        } else {
+            format!("{} varieties", species.len())
+        },
+        count(generation as usize, "generation")
     )
     .unwrap();
     if offline {
