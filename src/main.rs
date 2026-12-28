@@ -1,5 +1,6 @@
 mod activity;
 mod art;
+mod directory;
 mod followers;
 mod guide;
 mod world;
@@ -44,6 +45,13 @@ enum Action {
         /// Additional public repositories, e.g. an organization project
         #[arg(long, value_delimiter = ',')]
         repo: Vec<String>,
+    },
+    /// Read public follower pages from stdin and print a directory or updated profile
+    Directory {
+        #[arg(long)]
+        account: String,
+        #[arg(long)]
+        profile: Option<PathBuf>,
     },
     /// Validate the ledger and regenerate the scene
     Render,
@@ -203,6 +211,25 @@ fn main() -> Result<()> {
             match other {
                 Action::Render | Action::Check => {
                     return save(&dir, &w, &source, date, matches!(other, Action::Check));
+                }
+                Action::Directory { account, profile } => {
+                    ensure!(
+                        date > 0 && source == account.to_ascii_lowercase(),
+                        "expected a live census for the requested account"
+                    );
+                    let fragment = directory::render(&w, &source, std::io::stdin().lock())?;
+                    if let Some(path) = profile {
+                        ensure!(
+                            path.is_file() && !path.is_symlink(),
+                            "expected regular profile README"
+                        );
+                        print!(
+                            "{}",
+                            directory::insert(&fs::read_to_string(path)?, &fragment)?
+                        );
+                    } else {
+                        print!("{fragment}");
+                    }
                 }
                 Action::Log { specimen } => {
                     let id = specimen.unwrap_or(w.ducks.len() - 1);

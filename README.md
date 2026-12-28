@@ -30,6 +30,25 @@ pond=target/debug/on-the-pond
 "$pond" --dir examples/pond blame 80
 ```
 
+## Find your duck
+
+On [the profile](https://github.com/ducks), expand **Find your duck** below the pond, then select your username. Each entry shows the original specimen, stage, location, ancestry, five inherited traits and up to five recent offspring. Following again brings back the same specimen, including fossil status.
+
+The directory joins current public followers to the latest census by numeric GitHub ID. New followers appear after a census and directory refresh. Unfollowing removes a name from the current view after refresh. **Published usernames, avatar references and specimen associations remain in public Git history.** The genetic ledger itself contains no logins. Publishing the directory is a separate opt-in step for profile owners.
+
+To generate the Markdown from a live checkout, use the GitHub CLI and the built binary. The command reads follower pages from stdin and writes Markdown to stdout without advancing the world.
+
+```sh
+gh api --paginate --slurp 'users/ducks/followers?per_page=100' | target/debug/on-the-pond directory --account ducks
+```
+
+Add `--profile PATH` to output a full README with only the directory block replaced. Put one pair of these markers on their own lines under the image.
+
+```markdown
+<!-- pond:directory:start -->
+<!-- pond:directory:end -->
+```
+
 ## Fork the world
 
 Run `make timeline` with Git and a configured identity. It creates an isolated local repository under target with no remote. It commits snapshots through day six, then runs three timelines. The main branch continues as usual, new-arrival introduces visitor 424242, and release-day adds just one release. All three continue to day eight. The script replays each branch, checks that a repeated day makes no commit and prints the repository path. Inspect that directory with
@@ -96,7 +115,7 @@ The eight plumage varieties, four habitats and seasons are fictional. Rust draws
 This directory is intended to be the root of a standalone ducks/on-the-pond repository. The workflows are inactive inside a subdirectory. Nothing requires changing the live profile to try the demo.
 
 1. Review the source and workflows before making the project available at the root of a GitHub repository. Start without a lake directory. Never use examples/pond as the live directory.
-2. Decide whether to record followers. A census includes **existing public followers** on its first run. Usernames and raw account IDs are discarded, but the deterministic tokens can be matched to public IDs. Arrival and departure observations persist in Git, even after unfollowing. They are pseudonymous. Disclose this before activation, including before a public workflow preview.
+2. Decide whether to record followers. A census includes **existing public followers** on its first run. The ledger discards usernames and raw account IDs, but the deterministic tokens can be matched to public IDs. Arrival and departure observations persist in Git, even after unfollowing. They are pseudonymous. Disclose this before activation, including before a public workflow preview.
 3. Set the Actions variable POND_ACCOUNT to the account to watch, for example ducks. Optionally set POND_REPOSITORIES to extra public owner/name pairs separated by commas without spaces. Leave POND_WRITE and POND_ENABLED unset. Manually dispatch Pond census on the default branch with initialize selected. Review the diff and short-lived census artifact. A preview publishes workflow output to repository readers but makes no commit.
 4. To record the first day, set POND_WRITE to true and repeat the initial dispatch once. After that, leave initialize off. Set POND_ENABLED to true to allow the daily run at 09:37 UTC. Each successful new UTC date advances one day. Missed runs do not fabricate past sightings. Very short follows between samples can be missed.
 5. The read job checks public follower and activity feeds and replays state. Only the opt-in write job has contents-write permission. It uses the repository token to commit four fixed lake paths with an expected branch tip. A racing commit or branch protection can prevent the update. Check the latest tip and rerun, or apply the reviewed artifact through a pull request. Never merge conflicting ledgers by concatenating lines.
