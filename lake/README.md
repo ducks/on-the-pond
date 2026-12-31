@@ -1,25 +1,25 @@
 ![On the Pond — ducks beneath Mount Hood at sunset](pond.gif)
 
-**Day 004** · Spring · 28 residents · 8 varieties · 1 generation
+**Day 005** · Spring · 28 residents · 8 varieties · 1 generation
 
 Follow **ducks** on GitHub to introduce a lineage on the next census. One egg per account, ever.
 
 <details>
-<summary><strong>What changed the pond?</strong> · 91 new events</summary>
+<summary><strong>What changed the pond?</strong> · 122 new events</summary>
 
-The census checked one account feed and 212 public repository feeds. Each distinct event influences today's mating pairs when adults can breed.
+The census checked one account feed and 214 public repository feeds. Each distinct event influences today's mating pairs when adults can breed.
 
 | Activity | Count | Effect |
 | --- | ---: | --- |
-| Pushes | 32 | Ripples |
-| New refs and repositories | 9 | Water lilies |
-| Deleted refs | 7 | Ripples |
-| Stars | 1 | Fireflies |
-| Comments | 1 | Rain |
-| Pull requests | 16 | Nesting cover |
-| Merged PRs | 16 | Shooting star and extra nest |
-| Reviews | 7 | Nesting cover |
-| Releases | 2 | Shooting star and extra nest |
+| Pushes | 41 | Ripples |
+| New refs and repositories | 8 | Water lilies |
+| Deleted refs | 4 | Ripples |
+| Issue activity | 24 | Rain |
+| Comments | 8 | Rain |
+| Pull requests | 11 | Nesting cover |
+| Merged PRs | 9 | Shooting star and extra nest |
+| Reviews | 16 | Nesting cover |
+| Newly public projects | 1 | Fireflies |
 
 </details>
 
@@ -48,7 +48,7 @@ It began with one ordinary mallard. Each arrival forks its genome. Each wild hat
 
 | Specimen | Stage | Location | Revision |
 | --- | --- | --- | --- |
-| #027 Honeywing | Egg | Shallows | `431fea90` |
+| #027 Honeywing | Duckling | Shallows | `431fea90` |
 | #026 Emberbill | Duckling | Inlet | `6ea5049a` |
 | #025 Honeywing | Duckling | Shallows | `5f70721c` |
 | #024 Common Mallard | Duckling | Cove | `8e8523c4` |
@@ -82,6 +82,7 @@ It began with one ordinary mallard. Each arrival forks its genome. Each wild hat
 <details>
 <summary><strong>Field notes</strong> · Last seven days</summary>
 
+- **Day 5** · No new eggs today. 0 arrivals, 0 deaths · 122 events.
 - **Day 4** · Fresh eggs in the reeds. 1 arrival, 0 deaths · 91 events.
 - **Day 3** · No new eggs today. 0 arrivals, 0 deaths · 41 events.
 - **Day 2** · No new eggs today. 0 arrivals, 0 deaths · 35 events.
